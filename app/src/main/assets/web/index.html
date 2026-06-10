@@ -1,0 +1,465 @@
+﻿<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOOUL</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section id="splashScreen" class="splash-layer">
+  <div class="splash-orbit orbit-one">𓆩♡𓆪</div>
+  <div class="splash-orbit orbit-two">𐙚</div>
+  <div class="splash-orbit orbit-three">˙⋆✮</div>
+  <div class="splash-content">
+    <div class="splash-logo">S</div>
+    <h1>SOOUL</h1>
+    <p>Destek & Randevu Sistemi</p>
+    <button id="startAppBtn" class="primary-round">Başla</button>
+  </div>
+</section>
+
+<main class="shell hidden" id="mainShell">
+  <section id="authView" class="auth hidden">
+    <div class="auth-fairy-orb orb-a">𓆩♡𓆪</div>
+    <div class="auth-fairy-orb orb-b">𐙚</div>
+    <div class="intro">
+      <div class="brand">
+        <div class="magic-logo-badge">S</div>
+        <h1>SOOUL</h1>
+      </div>
+      <div class="hero-copy">
+        <p>Mood, randevu ve destek akışını aynı ortam içinde sakin ve güvenli takip et.</p>
+      </div>
+    </div>
+
+    <div class="panel auth-panel">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-auth-tab="login" type="button">Giriş</button>
+        <button class="tab" data-auth-tab="register" type="button">Kayıt</button>
+      </div>
+
+      <form id="loginForm" class="form">
+        <label>E-posta
+          <input id="loginEmail" type="email" autocomplete="email" required>
+        </label>
+        <label>Şifre
+          <input id="loginPassword" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="primary" type="submit">Giriş Yap</button>
+      </form>
+
+      <form id="registerForm" class="form hidden">
+        <label>Ad Soyad
+          <input id="registerName" type="text" autocomplete="name" required>
+        </label>
+        <label>E-posta
+          <input id="registerEmail" type="email" autocomplete="email" required>
+        </label>
+        <label>Şifre
+          <input id="registerPassword" type="password" autocomplete="new-password" minlength="6" required>
+        </label>
+        <button class="primary" type="submit">Hesap Oluştur</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="appView" class="app hidden">
+    <nav class="nav" aria-label="Ana menü">
+      <button class="nav-item active" data-view="homeView" type="button"><span class="nav-icon">⌂</span><span>Ana Sayfa</span></button>
+      <button class="nav-item" data-view="therapistsView" type="button"><span class="nav-icon">✦</span><span>Hekimler</span></button>
+      <button class="nav-item" data-view="supportView" type="button"><span class="nav-icon">◌</span><span>Destek</span></button>
+      <button class="nav-item" data-view="appointmentsView" type="button"><span class="nav-icon">□</span><span>Takvim</span></button>
+      <button class="nav-item" data-view="profileView" type="button"><span class="nav-icon">♡</span><span>Profil</span></button>
+    </nav>
+
+    <section id="homeView" class="view">
+      <div class="date-hero">
+        <div>
+          <span class="date-kicker">Bugünün Ritmi</span>
+          <h2 id="todayTitle">Bugün</h2>
+        </div>
+        <span class="date-symbol">────୨ৎ────</span>
+      </div>
+
+      <div class="stories-wrapper">
+        <p class="section-subtitle">Günlük İçsel Durumlar</p>
+        <div id="storyList" class="stories-strip"></div>
+      </div>
+
+      <div class="insight-grid">
+        <article class="insight-card insight-primary mood-card">
+          <span class="metric-label">Bugünkü ruh hali ۶۟ৎ</span>
+          <strong id="balanceScore">Seç</strong>
+          <div class="mood-picker" id="moodPicker" aria-label="Bugünkü ruh halini seç">
+            <button type="button" data-mood="2">Zor</button>
+            <button type="button" data-mood="4">Dalgalı</button>
+            <button type="button" data-mood="6">Dengede</button>
+            <button type="button" data-mood="8">İyi</button>
+          </div>
+          <div class="soft-progress"><span id="balanceProgress" style="width:0%"></span></div>
+        </article>
+        <article class="insight-card">
+          <span class="metric-label">Yaklaşan randevu</span>
+          <strong id="nextAppointmentMetric">Yok</strong>
+          <small id="nextAppointmentDoctor">Plan ekleyebilirsin</small>
+        </article>
+        <article class="insight-card mini-chart-card">
+          <span class="metric-label">Haftalık mood</span>
+          <div id="weeklyMoodBars" class="mini-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+      </div>
+
+      <div class="calendar-widget">
+        <div class="calendar-header">
+          <span class="calendar-kicker">Ay Takibi</span>
+          <h3 id="calendarMonthYear">Haziran 2026</h3>
+        </div>
+        <div class="calendar-weekdays">
+          <div>Pzt</div><div>Sal</div><div>Çar</div><div>Per</div><div>Cum</div><div>Cmt</div><div>Paz</div>
+        </div>
+        <div id="calendarDays" class="calendar-days-grid"></div>
+        <div id="calendarAppointmentInfo" class="calendar-appointment-info hidden"></div>
+      </div>
+
+      <div class="image-widget-placeholder">
+        <div class="widget-aesthetic-bg bg-leaf"></div>
+        <div class="widget-overlay-text">
+          <span class="widget-tag">Toprağına Güven</span>
+          <p>"Büyümek bazen görünmez adımlarla olur. Kendine zaman tanı, köklerin derindedir."</p>
+        </div>
+      </div>
+
+      <div class="decor-grid">
+        <div class="decor-tile quote-tile bg-tree-quote"></div>
+        <div class="decor-tile quote-tile bg-eye-quote"></div>
+        <div class="decor-tile bg-green-field"></div>
+      </div>
+
+      <div class="home-panel">
+        <p class="eyebrow">Günün Hatırlatması</p>
+        <p id="dailyPreview" class="preview-text">"Kendi ritmini bulduğunda her şey olması gereken hızda akar."</p>
+      </div>
+    </section>
+
+    <section id="therapistsView" class="view hidden">
+      <div class="section-head">
+        <h2>Hekimlerim ve Uzmanlarım</h2>
+        <p>Sana en yakın rehberlik ve iyileşme metodunu sunan geniş uzman kadromuzla tanış.</p>
+      </div>
+
+      <div class="poster-widget poster-widget-teal">
+        <div class="poster-mark">𓍼ོ</div>
+        <div>
+          <span>Günlük destek</span>
+          <strong>Zorlandığın anlarda yardım istemek de iyileşmenin bir parçası.</strong>
+        </div>
+      </div>
+
+      <div class="insight-grid doctors-insights">
+        <article class="insight-card">
+          <span class="metric-label">Aktif hekim</span>
+          <strong id="doctorCountMetric">0</strong>
+          <small>Güvenli destek ağı</small>
+        </article>
+        <article class="insight-card mini-chart-card">
+          <span class="metric-label">Uzmanlık kapsamı</span>
+          <strong id="specialtyCountMetric">0</strong>
+          <small id="topSpecialtyMetric">Veri yükleniyor</small>
+        </article>
+      </div>
+
+      <div class="decor-grid">
+        <div class="decor-tile quote-tile bg-sky-quote"></div>
+        <div class="decor-tile quote-tile bg-bloom-quote"></div>
+        <div class="decor-tile bg-green-field"></div>
+      </div>
+
+      <div class="insight-grid support-insights">
+        <article class="insight-card insight-primary">
+          <span class="metric-label">Nefes alanı</span>
+          <strong>4-7-8</strong>
+          <small>Sakinleşme döngüsü</small>
+        </article>
+        <article class="insight-card mini-chart-card">
+          <span class="metric-label">Pratik kitaplığı</span>
+          <strong id="practiceCountMetric">0</strong>
+          <small id="practiceMinutesMetric">Toplam süre hesaplanıyor</small>
+        </article>
+      </div>
+
+      <div class="toolbar">
+        <label>Uzmanlık Alanı
+          <select id="therapistSpecialtyFilter"></select>
+        </label>
+        <label>Sıralama
+          <select id="therapistSort">
+            <option value="ratingDesc">Yüksek Puan</option>
+            <option value="nameAsc">A'dan Z'ye</option>
+          </select>
+        </label>
+      </div>
+      <div id="therapistList" class="therapist-grid"></div>
+    </section>
+
+    <section id="supportView" class="view hidden">
+      <div class="wellness-hero">
+        <div class="breath-scene">
+          <span class="magic-sun"></span>
+          <span class="pollen pollen-one"></span>
+          <span class="pollen pollen-two"></span>
+        </div>
+        <div class="hero-badge">
+          <span>Derin Nefes Alanı</span>
+          <strong>Buradasın, güvendesin. Sadece sakin ritmine odaklan.</strong>
+        </div>
+      </div>
+
+
+      <div class="support-subnav" role="tablist" aria-label="Destek bölümleri">
+        <button class="active" type="button" data-support-tab="resources">Kaynaklar</button>
+        <button type="button" data-support-tab="analysis">Analiz</button>
+        <button type="button" data-support-tab="journal">Günlük</button>
+        <button type="button" data-support-tab="goals">Hedefler</button>
+        <button type="button" data-support-tab="reports">Rapor</button>
+      </div>
+
+      <div class="image-widget-placeholder mini-widget">
+        <div class="widget-aesthetic-bg bg-clay"></div>
+        <div class="widget-overlay-text centered">
+          <p class="cursive-text">"Duygular gökyüzündeki bulutlar gibidir; gelirler, şekil değiştirirler ve geçerler."</p>
+        </div>
+      </div>
+
+      <div class="decor-grid">
+        <div class="decor-tile quote-tile bg-eye-quote"></div>
+        <div class="decor-tile bg-green-field"></div>
+      </div>
+
+      <div class="section-head">
+        <h2>Destek ve Rehberlik Kitaplığı</h2>
+      </div>
+      <div class="toolbar">
+        <label>Kategori
+          <select id="supportCategoryFilter">
+            <option value="all">Tüm Kategoriler</option>
+          </select>
+        </label>
+        <label>Sıralama
+          <select id="supportSort">
+            <option value="default">Önerilen</option>
+            <option value="short">Kısa Süreli</option>
+            <option value="long">Derinlemesine</option>
+          </select>
+        </label>
+      </div>
+      <div id="supportList" class="tip-grid"></div>
+
+      <div class="section-head">
+        <h2>Analiz, Günlük ve Raporlar</h2>
+        <p>Mood grafikleri, akıllı yorum, günlük kayıtları, hedefler ve dışa aktarma araçları.</p>
+      </div>
+
+      <div class="analytics-toolbar">
+        <input id="panelSearch" type="search" placeholder="Günlük, uzman veya not ara">
+        <select id="panelSort">
+          <option value="newest">En yeni</option>
+          <option value="oldest">En eski</option>
+        </select>
+        <select id="moodRangeFilter">
+          <option value="7">Son 7 gün</option>
+          <option value="30">Son 30 gün</option>
+          <option value="all">Tüm zamanlar</option>
+        </select>
+      </div>
+
+      <div class="insight-grid analytics-metrics">
+        <article class="insight-card">
+          <span class="metric-label">Ortalama mood</span>
+          <strong id="avgMoodMetric">-</strong>
+          <small id="moodRecordMetric">0 kayıt</small>
+        </article>
+        <article class="insight-card">
+          <span class="metric-label">En yüksek / düşük</span>
+          <strong id="moodHighLowMetric">-</strong>
+          <small id="lastMoodMetric">Son kayıt yok</small>
+        </article>
+        <article class="insight-card">
+          <span class="metric-label">Son rozet</span>
+          <strong id="latestAchievementMetric">-</strong>
+          <small id="achievementCountMetric">0 rozet</small>
+        </article>
+      </div>
+
+      <article class="panel insight-panel">
+        <span class="metric-label">Akıllı yorum</span>
+        <h3 id="moodInsightTitle">Veri bekleniyor</h3>
+        <p id="moodInsightMessage">Mood kaydı ekledikçe trend analizi burada görünür.</p>
+      </article>
+
+      <div class="charts-grid">
+        <article class="panel chart-panel">
+          <span class="metric-label">Günlük mood değişimi</span>
+          <svg id="moodLineChart" viewBox="0 0 320 140" role="img" aria-label="Mood çizgi grafiği"></svg>
+        </article>
+        <article class="panel chart-panel">
+          <span class="metric-label">Mood dağılımı</span>
+          <div id="moodDistributionChart" class="distribution-chart"></div>
+        </article>
+      </div>
+
+      <form id="journalForm" class="panel form">
+        <h3>Günlük yazısı</h3>
+        <input id="journalTitle" type="text" placeholder="Başlık" required>
+        <textarea id="journalContent" rows="4" placeholder="Bugün neler oldu?" required></textarea>
+        <button class="primary" type="submit">Günlüğe Kaydet</button>
+      </form>
+      <div id="journalList" class="journal-list"></div>
+
+      <form id="goalForm" class="panel form">
+        <h3>Hedef oluştur</h3>
+        <input id="goalTitle" type="text" placeholder="Örn. Haftada 5 gün mood gir" required>
+        <div class="split">
+          <select id="goalType">
+            <option value="mood_weekly">Haftalık mood</option>
+            <option value="journal_weekly">Haftalık günlük</option>
+            <option value="appointment">Randevu</option>
+          </select>
+          <input id="goalTarget" type="number" min="1" value="5" required>
+        </div>
+        <button class="primary" type="submit">Hedefi Kaydet</button>
+      </form>
+      <div id="goalList" class="goal-list"></div>
+      <div id="achievementList" class="achievement-list"></div>
+
+      <div class="export-actions">
+        <button id="exportMoodCsvBtn" class="mini-action" type="button">Mood CSV</button>
+        <button id="exportJournalCsvBtn" class="mini-action" type="button">Günlük CSV</button>
+        <button id="exportAppointmentsCsvBtn" class="mini-action" type="button">Randevu CSV</button>
+        <button id="exportMonthlyReportBtn" class="primary" type="button">Bu Ayın Raporunu İndir</button>
+      </div>
+    </section>
+
+    <section id="appointmentsView" class="view hidden">
+      <div class="section-head">
+        <h2>Randevu Ayarları</h2>
+      </div>
+
+      <div class="poster-widget poster-widget-gold">
+        <div class="poster-mark">⚭</div>
+        <div>
+          <span>Takvim notu</span>
+          <strong>Eklediğin seanslar ana ekrandaki ay takibinde işaretlenir.</strong>
+        </div>
+      </div>
+
+      <div class="insight-grid appointment-insights">
+        <article class="insight-card">
+          <span class="metric-label">Planlı seans</span>
+          <strong id="appointmentCountMetric">0</strong>
+          <small>Takvimle eşleşir</small>
+        </article>
+        <article class="insight-card mini-chart-card">
+          <span class="metric-label">Uygun saatler</span>
+          <div id="availableSlotPills" class="slot-pills"><span>Tarih seç</span></div>
+        </article>
+      </div>
+
+      <div class="decor-grid">
+        <div class="decor-tile quote-tile bg-tree-quote"></div>
+        <div class="decor-tile quote-tile bg-sky-quote"></div>
+      </div>
+
+      <form id="appointmentForm" class="panel form">
+        <label>Danışmanlık Almak İstediğiniz Uzman
+          <select id="therapistSelect" required></select>
+        </label>
+        <div class="split">
+          <label>Tarih
+            <input id="appointmentDate" type="date" required>
+          </label>
+          <label>Uygun Saat
+            <select id="appointmentTime" required>
+              <option value="">Önce tarih seçin</option>
+            </select>
+          </label>
+        </div>
+        <label>Seans Türü
+          <select id="appointmentFormat">
+            <option>Online Görüşme</option>
+            <option>Yüz Yüze Seans</option>
+          </select>
+        </label>
+        <button class="primary" type="submit">Randevuyu Takvime İşle</button>
+      </form>
+
+      <div id="appointmentList" class="appointment-list"></div>
+    </section>
+
+    <section id="profileView" class="view hidden">
+      <div class="poster-widget poster-widget-rose">
+        <div class="poster-mark">𐙚</div>
+        <div>
+          <span>Kişisel alan</span>
+          <strong>Bu bölüm senin içsel notların ve güvenli bilgilerin için sakin bir defter gibi çalışır.</strong>
+        </div>
+      </div>
+
+      <div class="decor-grid profile-decor-grid">
+        <div class="decor-tile quote-tile bg-garden-quote"></div>
+        <div class="decor-tile bg-green-field"></div>
+      </div>
+
+      <div id="profileDisplayCard" class="profile-display-card">
+        <div class="profile-avatar-badge" id="profileAvatarLetter">S</div>
+        <h3 id="displayProfileName">SOOUL Kullanıcısı</h3>
+        <p class="profile-meta-item"><strong>Telefon:</strong> <span id="displayProfilePhone">-</span></p>
+        <p class="profile-meta-item"><strong>Doğum Tarihi:</strong> <span id="displayProfileBirth">-</span></p>
+        <p class="profile-meta-item"><strong>Acil Durum Kişisi:</strong> <span id="displayProfileEmergency">-</span></p>
+        <div class="profile-notes-box">
+          <strong>İçsel Notlar & Farkındalıklar:</strong>
+          <p id="displayProfileNotes">Henüz bir not eklenmedi.</p>
+        </div>
+        <div class="profile-card-actions">
+          <button id="toggleEditProfileBtn" class="mini-action" type="button">Bilgileri Güncelle</button>
+          <button id="logoutBtn" class="mini-action secondary-action" type="button">Güvenli Çıkış</button>
+        </div>
+      </div>
+
+      <form id="profileForm" class="panel form hidden">
+        <div class="profile-photo-preview" id="profilePhotoPreview"><span>S</span></div>
+        <label>Profil Fotoğrafı
+          <input id="profilePhoto" type="file" accept="image/*">
+        </label>
+        <label>Ad Soyad<input id="profileName" type="text"></label>
+        <label>Telefon<input id="profilePhone" type="tel"></label>
+        <label>Doğum Tarihi<input id="profileBirthDate" type="date"></label>
+        <label>Acil Durum İletişimi<input id="profileEmergency" type="text"></label>
+        <label>Kişisel Notlar<textarea id="profileNotes" rows="3"></textarea></label>
+        <div class="split">
+          <button class="primary" type="submit">Değişiklikleri Kaydet</button>
+          <button id="cancelEditProfileBtn" class="mini-action" type="button">Vazgeç</button>
+        </div>
+      </form>
+    </section>
+  </section>
+
+  <div id="storyModal" class="story-modal hidden">
+    <div id="storySegmentProgress" class="story-segment-progress"></div>
+    <button class="story-modal-close" type="button" aria-label="Story kapat">&times;</button>
+    <div class="story-modal-content">
+      <span id="storyModalMood" class="story-badge-element">Farkındalık</span>
+      <div id="storyModalImage" class="story-modal-image hidden"></div>
+      <h2 id="storyModalTitle">Başlık</h2>
+      <p id="storyModalMessage">Mesaj</p>
+      <div class="story-aesthetic-art">✦ ✧ ✦</div>
+    </div>
+  </div>
+
+  <p id="toast" class="toast hidden" role="status"></p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

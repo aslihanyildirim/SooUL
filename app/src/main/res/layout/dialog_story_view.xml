@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="340dp"
+    android:layout_height="500dp"
+    android:layout_gravity="center"
+    app:cardCornerRadius="32dp"
+    app:cardElevation="8dp"
+    app:strokeWidth="0dp"
+    app:cardBackgroundColor="#919D85"> <RelativeLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="32dp">
+
+    <ImageButton
+        android:id="@+id/btnCloseStory"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentTop="true"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@android:drawable/ic_menu_close_clear_cancel"
+        app:tint="#EBE1C6" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:background="#EBE1C6"
+        android:alpha="0.4"
+        android:layout_marginTop="8dp"
+        android:layout_marginHorizontal="40dp"
+        android:layout_toStartOf="@id/btnCloseStory" />
+
+    <TextView
+        android:id="@+id/txtStoryMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:gravity="center"
+        android:text="Şifalanmak doğrusal bir çizgi değildir. Ama bir çember olmak zorunda da değildir."
+        android:textColor="#EBE1C6"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif-serif-medium"
+        android:lineSpacingExtra="8dp"/>
+
+    <TextView
+        android:id="@+id/txtStoryFooter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:text="Soul • Küçük Bir Hatırlatma"
+        android:textColor="#EBE1C6"
+        android:textSize="12sp"
+        android:alpha="0.7"
+        android:letterSpacing="0.1" />
+
+</RelativeLayout>
+</com.google.android.material.card.MaterialCardView>

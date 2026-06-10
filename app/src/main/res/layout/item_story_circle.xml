@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="8dp">
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="74dp"
+        android:layout_height="74dp"
+        app:cardCornerRadius="37dp"
+        app:strokeWidth="2dp"
+        app:strokeColor="#8E88A3"
+        app:cardBackgroundColor="#EBE1C6"
+        app:cardElevation="0dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_gravity="center"
+            app:cardCornerRadius="32dp"
+            app:cardBackgroundColor="#919D85"
+            app:cardElevation="0dp">
+
+            <ImageView
+                android:id="@+id/imgStoryIcon"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center"
+                android:src="@android:drawable/btn_star_big_on"
+                app:tint="#EBE1C6"
+                android:contentDescription="Story Icon" />
+        </com.google.android.material.card.MaterialCardView>
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:id="@+id/txtStoryTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Günün Sözü"
+        android:textColor="#81785A"
+        android:textSize="11sp"
+        android:maxLength="10"
+        android:ellipsize="end" />
+</LinearLayout>
